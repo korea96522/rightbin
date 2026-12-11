@@ -2,7 +2,7 @@
 
 **Track:** Theme — Rethinking Waste
 **Team:** solo (@korea96522)
-**Repo:** https://github.com/korea96522/rightbin *(push pending)*
+**Repo:** https://github.com/korea96522/rightbin
 **Demo video:** `docs/demo.mp4` (2:26, YouTube upload pending)
 
 ---
