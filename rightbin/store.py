@@ -211,7 +211,3 @@ class Store:
                     (key, json.dumps(value, ensure_ascii=False)),
                 )
         return self.settings()
-
-
-def today_kst() -> date:
-    return datetime.now(KST).date()

@@ -8,7 +8,6 @@ const state = {
   settingsLoaded: false,
   item: null,
   answers: {},
-  checked: {},
   stats: null,
   recent: [],
   search: { query: "", results: [], active: -1, timer: null },
@@ -319,7 +318,6 @@ async function loadHomeStats() {
 /* ---------------- item ---------------- */
 function openItem(itemId, answers) {
   state.answers = answers || {};
-  state.checked = {};
   const query = Object.entries(state.answers)
     .map(([k, v]) => `${k}=${encodeURIComponent(v)}`)
     .join("&");
