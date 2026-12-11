@@ -17,17 +17,21 @@ Captions are rendered inside the page, so the video explains itself without narr
 ## Rerun it
 
 ```bash
-# Chromium for Playwright; on this machine the shared libraries live in a local dir
+pip install -r requirements-demo.txt
 python3 -m playwright install chromium
-LD_LIBRARY_PATH=/workspace/.local/lib/pwlibs python3 scripts/demo.py
+python3 scripts/demo.py
 ```
+
+(Headless Chromium needs the usual system libraries — `playwright install-deps` on a normal
+machine. This build machine is minimal, so the libraries were unpacked into a local directory and
+pointed at with `LD_LIBRARY_PATH`; that step is environment-specific, not part of the project.)
 
 Outputs `docs/demo.mp4`. Duration target: 2–3 minutes (the hackathon's limit).
 
 ## Screenshots
 
 ```bash
-LD_LIBRARY_PATH=/workspace/.local/lib/pwlibs python3 scripts/shots.py
+python3 scripts/shots.py
 ```
 
 Writes `docs/screenshots/01…10`. The script seeds a week of history before capturing the impact
