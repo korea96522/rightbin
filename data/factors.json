@@ -1,0 +1,31 @@
+{
+  "unit": "kgCO2e per kg diverted from landfill",
+  "note": "문헌 계수를 우선 사용하고, 문헌이 없는 재질은 보수적인 추정치로 표시했습니다. 화면과 문서에서 '추정' 표시를 유지하세요.",
+  "factors": {
+    "ALU": {"kgco2e_per_kg": 9.2, "confidence": "문헌", "basis": "포장재 폐기물 재활용 온실가스 감축효과 분석(2016) 인용, 천안시 탄소중립지원센터 공개자료: 알루미늄캔 9.2 tCO2eq/t"},
+    "PET": {"kgco2e_per_kg": 1.2, "confidence": "문헌", "basis": "같은 자료: PET병 1.2 tCO2eq/t"},
+    "GLASS": {"kgco2e_per_kg": 0.3, "confidence": "문헌", "basis": "같은 자료: 유리병 0.3 tCO2eq/t"},
+    "STEEL": {"kgco2e_per_kg": 1.9, "confidence": "추정", "basis": "철캔 회수·재제련 절감을 알루미늄과 PET 사이로 보수적으로 설정"},
+    "PAPER": {"kgco2e_per_kg": 0.9, "confidence": "추정", "basis": "종이 재활용 1kg당 펄프 대체 효과를 보수적으로 설정"},
+    "PAPER_PACK": {"kgco2e_per_kg": 0.9, "confidence": "추정", "basis": "종이팩 섬유 회수 효과, 종이류와 동일 계수 적용"},
+    "PP": {"kgco2e_per_kg": 0.8, "confidence": "추정", "basis": "플라스틱 재활용 평균 절감의 하한"},
+    "PE": {"kgco2e_per_kg": 0.8, "confidence": "추정", "basis": "플라스틱 재활용 평균 절감의 하한"},
+    "PS": {"kgco2e_per_kg": 1.4, "confidence": "추정", "basis": "발포 폴리스티렌은 부피 대비 원료 투입이 커 PET보다 높게 설정"},
+    "VINYL": {"kgco2e_per_kg": 0.7, "confidence": "추정", "basis": "필름류 재활용률이 낮아 PET보다 낮게 설정"},
+    "TEXTILE": {"kgco2e_per_kg": 1.2, "confidence": "추정", "basis": "의류 재사용·섬유 회수 효과"},
+    "FOOD": {"kgco2e_per_kg": 0.25, "confidence": "추정", "basis": "음식물류 사료화·퇴비화 시 매립 대비 회피량"},
+    "ELECTRONIC": {"kgco2e_per_kg": 2.0, "confidence": "추정", "basis": "금속·희소금속 회수 효과, 제품별 편차 큼"},
+    "BATTERY": {"kgco2e_per_kg": 3.0, "confidence": "추정", "basis": "리튬·니켈 회수 효과"},
+    "WOOD": {"kgco2e_per_kg": 0.5, "confidence": "추정", "basis": "목재 재사용·연료화 효과"},
+    "OIL": {"kgco2e_per_kg": 0.9, "confidence": "추정", "basis": "폐식용유 바이오디젤 전환"},
+    "HAZARD": {"kgco2e_per_kg": 0.0, "confidence": "추정", "basis": "유해폐기물은 탄소 감축량을 주장하지 않습니다"},
+    "CERAMIC": {"kgco2e_per_kg": 0.0, "confidence": "추정", "basis": "재활용되지 않는 불연성 폐기물"},
+    "COMPOSITE": {"kgco2e_per_kg": 0.0, "confidence": "추정", "basis": "복합재는 재활용되지 않습니다"}
+  },
+  "equivalences": {
+    "tree_day_g": 21.8,
+    "phone_charge_g": 8.2,
+    "km_drive_g": 120,
+    "note": "나무 1그루가 하루 흡수하는 CO2 약 21.8g, 스마트폰 1회 충전 약 8.2g, 승용차 1km 약 120g 기준의 근사치입니다."
+  }
+}

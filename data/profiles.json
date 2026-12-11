@@ -1,0 +1,749 @@
+{
+  "questions": [
+    {
+      "id": "q_soiled",
+      "prompt": "내용물이나 기름때가 남아 있나요?",
+      "options": [
+        {
+          "value": "clean",
+          "label": "깨끗해요",
+          "best": "true",
+          "when": "깨끗하면"
+        },
+        {
+          "value": "light",
+          "label": "살짝 묻었어요",
+          "when": "살짝 묻었으면"
+        },
+        {
+          "value": "heavy",
+          "label": "많이 오염됐어요",
+          "when": "많이 오염됐으면"
+        }
+      ]
+    },
+    {
+      "id": "q_label",
+      "prompt": "라벨·테이프·스티커가 붙어 있나요?",
+      "options": [
+        {
+          "value": "attached",
+          "label": "붙어 있어요",
+          "when": "라벨이 붙어 있으면"
+        },
+        {
+          "value": "removed",
+          "label": "이미 뗐어요",
+          "best": "true",
+          "when": "라벨을 떼면"
+        }
+      ]
+    },
+    {
+      "id": "q_broken",
+      "prompt": "깨지거나 금이 갔나요?",
+      "options": [
+        {
+          "value": "no",
+          "label": "멀쩡해요",
+          "best": "true",
+          "when": "멀쩡하면"
+        },
+        {
+          "value": "yes",
+          "label": "깨졌어요",
+          "when": "깨졌으면"
+        }
+      ]
+    },
+    {
+      "id": "q_empty",
+      "prompt": "안에 내용물이 남아 있나요?",
+      "options": [
+        {
+          "value": "no",
+          "label": "다 비웠어요",
+          "best": "true",
+          "when": "다 비우면"
+        },
+        {
+          "value": "yes",
+          "label": "아직 남아 있어요",
+          "when": "내용물이 남아 있으면"
+        }
+      ]
+    },
+    {
+      "id": "q_size",
+      "prompt": "가장 긴 변이 30cm를 넘나요?",
+      "options": [
+        {
+          "value": "small",
+          "label": "30cm 이하",
+          "best": "true",
+          "when": "30cm 이하면"
+        },
+        {
+          "value": "large",
+          "label": "30cm 이상",
+          "when": "30cm 이상이면"
+        }
+      ]
+    }
+  ],
+  "profiles": [
+    {
+      "id": "pet_clear",
+      "label": "무색 페트병",
+      "material": "PET",
+      "factor": "PET",
+      "route": "RECYCLE",
+      "bin": "플라스틱류 · 투명 페트병",
+      "default_weight_g": 15,
+      "questions": [
+        "q_soiled",
+        "q_label"
+      ],
+      "soil_sensitive": true,
+      "steps": [
+        "내용물을 완전히 비웁니다.",
+        "물로 한 번 헹궈 물기를 털어냅니다.",
+        "라벨을 떼고, 뚜껑은 닫아 둡니다.",
+        "발로 밟아 최대한 압착합니다.",
+        "투명 페트병 전용함에 넣습니다. 전용함이 없으면 플라스틱류로 배출합니다."
+      ],
+      "cautions": [
+        "색이 있는 페트병은 투명 전용함이 아니라 '플라스틱류'로 배출합니다.",
+        "기름이나 음식물이 밴 병은 재활용되지 않습니다."
+      ]
+    },
+    {
+      "id": "pet_colored",
+      "label": "유색 페트병",
+      "material": "PET",
+      "factor": "PET",
+      "route": "RECYCLE",
+      "bin": "플라스틱류",
+      "default_weight_g": 25,
+      "questions": [
+        "q_soiled",
+        "q_label"
+      ],
+      "soil_sensitive": true,
+      "steps": [
+        "내용물을 비우고 물로 헹굽니다.",
+        "라벨과 손잡이 등 다른 재질을 제거합니다.",
+        "압착해서 플라스틱류로 배출합니다."
+      ],
+      "cautions": [
+        "무색 투명 페트병 전용함에는 넣지 마세요."
+      ]
+    },
+    {
+      "id": "plastic_container",
+      "label": "플라스틱 용기·트레이",
+      "material": "PP",
+      "factor": "PP",
+      "route": "RECYCLE",
+      "bin": "플라스틱류",
+      "default_weight_g": 20,
+      "questions": [
+        "q_soiled",
+        "q_label"
+      ],
+      "soil_sensitive": true,
+      "steps": [
+        "내용물을 비우고 물로 헹굽니다.",
+        "라벨·부속품 등 다른 재질을 분리합니다.",
+        "같은 재질끼리 모아 플라스틱류로 배출합니다."
+      ],
+      "cautions": [
+        "펌프·스프링·금속 부속이 붙은 것은 분리해서 배출합니다.",
+        "완구·칫솔·옷걸이처럼 재질이 섞인 제품은 종량제입니다."
+      ]
+    },
+    {
+      "id": "plastic_pump",
+      "label": "펌프형 용기",
+      "material": "PP",
+      "factor": "PP",
+      "route": "RECYCLE",
+      "bin": "플라스틱류",
+      "default_weight_g": 45,
+      "questions": [
+        "q_soiled",
+        "q_label"
+      ],
+      "soil_sensitive": true,
+      "steps": [
+        "내용물을 비우고 물로 헹굽니다.",
+        "펌프를 빼고 안쪽 철제 스프링을 분리합니다.",
+        "본체와 펌프를 플라스틱류로 배출합니다."
+      ],
+      "cautions": [
+        "스프링이 붙은 펌프를 그대로 넣으면 선별 과정에서 걸러집니다."
+      ]
+    },
+    {
+      "id": "plastic_tube",
+      "label": "치약·화장품 튜브",
+      "material": "PE",
+      "factor": "PE",
+      "route": "RECYCLE",
+      "bin": "플라스틱류",
+      "default_weight_g": 20,
+      "questions": [
+        "q_empty"
+      ],
+      "requires_rinse": false,
+      "steps": [
+        "내용물을 끝까지 짜서 비웁니다.",
+        "물로 헹구기 어려운 구조라면 내용물만 비우면 됩니다.",
+        "뚜껑을 분리해 함께 배출합니다."
+      ],
+      "cautions": [
+        "금속 코팅이 된 튜브는 지자체 기준에 따라 종량제입니다."
+      ]
+    },
+    {
+      "id": "plastic_mixed",
+      "label": "혼합 재질 플라스틱",
+      "material": "COMPOSITE",
+      "factor": "PP",
+      "route": "GENERAL",
+      "bin": "종량제 봉투",
+      "default_weight_g": 25,
+      "requires_rinse": false,
+      "steps": [
+        "이물질을 털어냅니다.",
+        "종량제 봉투에 담아 배출합니다."
+      ],
+      "cautions": [
+        "재활용 표시가 있어도 금속·고무 등 다른 재질이 붙어 있으면 재활용되지 않습니다."
+      ]
+    },
+    {
+      "id": "styro_box",
+      "label": "깨끗한 스티로폼 상자",
+      "material": "PS",
+      "factor": "PS",
+      "route": "RECYCLE",
+      "bin": "스티로폼",
+      "default_weight_g": 30,
+      "questions": [
+        "q_soiled"
+      ],
+      "soil_sensitive": true,
+      "strict_clean": true,
+      "steps": [
+        "테이프·운송장·스티커를 모두 제거합니다.",
+        "내용물을 비우고 물로 헹굽니다.",
+        "물기를 충분히 말립니다.",
+        "스티로폼 수거함에 넣습니다."
+      ],
+      "cautions": [
+        "음식물이 묻었거나 코팅된 스티로폼은 종량제입니다.",
+        "가전 완충재는 구입처에 반납하는 것이 가장 좋습니다.",
+        "건축용 단열재 스티로폼은 대형폐기물입니다."
+      ]
+    },
+    {
+      "id": "styro_food",
+      "label": "음식물이 밴 스티로폼",
+      "material": "PS",
+      "factor": "PS",
+      "route": "GENERAL",
+      "bin": "종량제 봉투",
+      "default_weight_g": 20,
+      "steps": [
+        "남은 국물과 건더기를 음식물류로 비웁니다.",
+        "물로 헹궈도 재활용되지 않으므로 종량제 봉투에 담습니다."
+      ],
+      "cautions": [
+        "음식물이 밴 스티로폼은 선별장에서 재활용되지 않습니다."
+      ]
+    },
+    {
+      "id": "vinyl_clean",
+      "label": "비닐봉투·포장 필름",
+      "material": "PE",
+      "factor": "VINYL",
+      "route": "RECYCLE",
+      "bin": "비닐류",
+      "default_weight_g": 10,
+      "questions": [
+        "q_soiled"
+      ],
+      "soil_sensitive": true,
+      "steps": [
+        "내용물을 비우고 이물질을 털어냅니다.",
+        "물기가 있으면 말립니다.",
+        "비닐류만 투명 봉투에 담아 묶어 배출합니다."
+      ],
+      "cautions": [
+        "오염이 심한 비닐은 종량제입니다.",
+        "아이스팩은 젤을 비우고 비닐만 배출합니다."
+      ]
+    },
+    {
+      "id": "vinyl_soft",
+      "label": "고무·천 재질 생활용품",
+      "material": "VINYL",
+      "factor": "VINYL",
+      "route": "GENERAL",
+      "bin": "종량제 봉투",
+      "default_weight_g": 80,
+      "requires_rinse": false,
+      "steps": [
+        "이물질을 털어냅니다.",
+        "크기가 크면 잘라 종량제 봉투에 담습니다."
+      ],
+      "cautions": [
+        "고무장갑·돗자리·현수막은 재활용되지 않습니다."
+      ]
+    },
+    {
+      "id": "paper_box",
+      "label": "택배 상자·종이 박스",
+      "material": "PAPER",
+      "factor": "PAPER",
+      "route": "RECYCLE",
+      "bin": "종이류",
+      "default_weight_g": 250,
+      "questions": [
+        "q_soiled"
+      ],
+      "soil_sensitive": true,
+      "steps": [
+        "테이프와 운송장을 완전히 제거합니다.",
+        "비닐 에어캡·완충재를 분리합니다.",
+        "박스를 펼쳐 차곡차곡 쌓아 끈으로 묶습니다."
+      ],
+      "cautions": [
+        "물에 젖은 박스는 종량제입니다.",
+        "코팅·금속 박이 붙은 상자는 종량제입니다."
+      ]
+    },
+    {
+      "id": "paper_flat",
+      "label": "신문·책·노트",
+      "material": "PAPER",
+      "factor": "PAPER",
+      "route": "RECYCLE",
+      "bin": "종이류",
+      "default_weight_g": 400,
+      "questions": [
+        "q_soiled"
+      ],
+      "soil_sensitive": true,
+      "steps": [
+        "스프링·비닐 표지를 제거합니다.",
+        "물에 젖지 않게 묶어서 배출합니다."
+      ],
+      "cautions": [
+        "영수증·감열지·코팅지는 종량제입니다."
+      ]
+    },
+    {
+      "id": "paper_cup",
+      "label": "종이컵",
+      "material": "PAPER",
+      "factor": "PAPER",
+      "route": "RECYCLE",
+      "bin": "종이류",
+      "default_weight_g": 10,
+      "questions": [
+        "q_soiled"
+      ],
+      "soil_sensitive": true,
+      "steps": [
+        "남은 음료를 비웁니다.",
+        "물로 헹군 뒤 완전히 말립니다.",
+        "종이류와 섞지 말고 따로 모아 배출합니다."
+      ],
+      "cautions": [
+        "코팅이 심한 종이컵은 지자체 기준에 따라 종량제입니다."
+      ]
+    },
+    {
+      "id": "paper_pack",
+      "label": "우유팩·멸균팩",
+      "material": "PAPER_PACK",
+      "factor": "PAPER_PACK",
+      "route": "RECYCLE",
+      "bin": "종이팩 전용함",
+      "default_weight_g": 25,
+      "questions": [
+        "q_soiled"
+      ],
+      "steps": [
+        "남은 내용물을 비우고 물로 헹굽니다.",
+        "가위로 펼쳐 완전히 말립니다.",
+        "종이팩 전용 수거함에 넣습니다. 없으면 종이류와 구분해 묶어 배출합니다.",
+        "행정복지센터에서 화장지로 교환할 수 있습니다."
+      ],
+      "cautions": [
+        "플라스틱 뚜껑·빨대는 분리해서 배출합니다."
+      ]
+    },
+    {
+      "id": "glass_bottle",
+      "label": "유리병",
+      "material": "GLASS",
+      "factor": "GLASS",
+      "route": "RECYCLE",
+      "bin": "유리병",
+      "default_weight_g": 300,
+      "questions": [
+        "q_soiled",
+        "q_broken"
+      ],
+      "soil_sensitive": true,
+      "breakable": true,
+      "broken_route": "GENERAL",
+      "steps": [
+        "뚜껑과 라벨을 제거합니다.",
+        "내용물을 비우고 물로 헹굽니다.",
+        "깨지지 않게 투명 봉투에 담아 배출합니다."
+      ],
+      "cautions": [
+        "소주·맥주병은 소매점에서 보증금을 환불받을 수 있습니다.",
+        "깨진 유리는 신문지에 싸서 종량제로 배출합니다."
+      ]
+    },
+    {
+      "id": "glass_broken",
+      "label": "깨진 유리",
+      "material": "GLASS",
+      "factor": "GLASS",
+      "route": "GENERAL",
+      "bin": "종량제 봉투",
+      "default_weight_g": 200,
+      "requires_rinse": false,
+      "steps": [
+        "신문지나 두꺼운 종이에 여러 겹 싸고 테이프로 고정합니다.",
+        "'깨진 유리'라고 표시해 종량제 봉투에 넣습니다."
+      ],
+      "cautions": [
+        "다량이면 특수규격봉투(PP마대)로 배출합니다.",
+        "수거인 안전을 위해 반드시 표시하세요."
+      ]
+    },
+    {
+      "id": "ceramic",
+      "label": "도자기·사기그릇",
+      "material": "CERAMIC",
+      "factor": "GLASS",
+      "route": "SPECIAL",
+      "bin": "특수규격봉투(PP마대)",
+      "default_weight_g": 400,
+      "requires_rinse": false,
+      "steps": [
+        "깨지지 않게 신문지로 싸서 표시합니다.",
+        "지자체 기준에 따라 특수규격봉투 또는 종량제로 배출합니다."
+      ],
+      "cautions": [
+        "도자기는 재활용되지 않는 불연성 폐기물입니다."
+      ]
+    },
+    {
+      "id": "can_metal",
+      "label": "철캔·알루미늄캔",
+      "material": "ALU",
+      "factor": "ALU",
+      "route": "RECYCLE",
+      "bin": "캔류",
+      "default_weight_g": 18,
+      "questions": [
+        "q_soiled"
+      ],
+      "soil_sensitive": true,
+      "steps": [
+        "내용물을 비우고 물로 헹굽니다.",
+        "담배꽁초 같은 이물질을 넣지 않습니다.",
+        "가능한 한 압착해 캔류로 배출합니다."
+      ],
+      "cautions": [
+        "플라스틱 뚜껑은 분리합니다."
+      ]
+    },
+    {
+      "id": "can_gas",
+      "label": "부탄가스·스프레이 캔",
+      "material": "STEEL",
+      "factor": "STEEL",
+      "route": "RECYCLE",
+      "bin": "캔류",
+      "default_weight_g": 220,
+      "steps": [
+        "야외에서 가스를 완전히 빼냅니다.",
+        "구멍을 뚫어 내용물을 비웁니다.",
+        "플라스틱 뚜껑을 제거하고 캔류로 배출합니다."
+      ],
+      "cautions": [
+        "실내에서 구멍을 뚫지 마세요.",
+        "지자체 소방 안내를 따르세요."
+      ]
+    },
+    {
+      "id": "metal_pan",
+      "label": "프라이팬·냄비·철제 도구",
+      "material": "STEEL",
+      "factor": "STEEL",
+      "route": "RECYCLE",
+      "bin": "금속류",
+      "default_weight_g": 700,
+      "questions": [
+        "q_soiled"
+      ],
+      "steps": [
+        "음식물과 기름을 닦아냅니다.",
+        "손잡이 등 다른 재질을 분리합니다.",
+        "금속류로 배출합니다."
+      ],
+      "cautions": [
+        "지자체에 따라 종량제나 대형폐기물로 배출해야 할 수 있습니다."
+      ]
+    },
+    {
+      "id": "foil",
+      "label": "알루미늄 호일·은박",
+      "material": "ALU",
+      "factor": "ALU",
+      "route": "RECYCLE",
+      "bin": "금속류",
+      "default_weight_g": 5,
+      "questions": [
+        "q_soiled"
+      ],
+      "soil_sensitive": true,
+      "strict_clean": true,
+      "steps": [
+        "음식물을 완전히 털어냅니다.",
+        "깨끗한 호일만 뭉쳐서 금속류로 배출합니다."
+      ],
+      "cautions": [
+        "음식물이 묻은 호일은 종량제입니다."
+      ]
+    },
+    {
+      "id": "small_appliance",
+      "label": "소형 가전",
+      "material": "ELECTRONIC",
+      "factor": "ELECTRONIC",
+      "route": "SPECIAL",
+      "bin": "소형가전 수거함",
+      "default_weight_g": 1500,
+      "requires_rinse": false,
+      "steps": [
+        "전원을 뽑고 배터리를 분리합니다.",
+        "주민센터나 전자제품 매장의 소형가전 수거함에 넣습니다."
+      ],
+      "cautions": [
+        "배터리가 안에 있는 제품은 분리배출 표시를 확인하세요."
+      ]
+    },
+    {
+      "id": "battery",
+      "label": "폐건전지",
+      "material": "BATTERY",
+      "factor": "BATTERY",
+      "route": "SPECIAL",
+      "bin": "폐건전지 수거함",
+      "default_weight_g": 25,
+      "requires_rinse": false,
+      "steps": [
+        "단자를 테이프로 붙여 합선을 막습니다.",
+        "주민센터·대형마트 수거함에 넣습니다."
+      ],
+      "cautions": [
+        "일반 쓰레기로 버리면 화재와 토양오염 위험이 있습니다."
+      ]
+    },
+    {
+      "id": "fluorescent",
+      "label": "형광등·LED 등",
+      "material": "HAZARD",
+      "factor": "HAZARD",
+      "route": "SPECIAL",
+      "bin": "폐형광등 수거함",
+      "default_weight_g": 150,
+      "requires_rinse": false,
+      "steps": [
+        "깨지지 않게 그대로 들고 갑니다.",
+        "주민센터·아파트 폐형광등 수거함에 넣습니다."
+      ],
+      "cautions": [
+        "깨진 형광등은 신문지에 싸서 종량제로 배출합니다.",
+        "수은이 들어 있어 절대 파쇄하지 마세요."
+      ]
+    },
+    {
+      "id": "medicine",
+      "label": "폐의약품",
+      "material": "HAZARD",
+      "factor": "HAZARD",
+      "route": "SPECIAL",
+      "bin": "폐의약품 수거함",
+      "default_weight_g": 50,
+      "requires_rinse": false,
+      "steps": [
+        "알약은 포장 그대로, 물약은 봉투에 모읍니다.",
+        "약국·보건소 폐의약품 수거함에 넣습니다."
+      ],
+      "cautions": [
+        "변기나 하수구에 버리면 수질오염으로 이어집니다."
+      ]
+    },
+    {
+      "id": "bulky_furniture",
+      "label": "가구",
+      "material": "WOOD",
+      "factor": "WOOD",
+      "route": "BULKY",
+      "bin": "대형폐기물",
+      "default_weight_g": 15000,
+      "questions": [
+        "q_size"
+      ],
+      "size_sensitive": true,
+      "bulky_over_cm": 30,
+      "requires_rinse": false,
+      "steps": [
+        "구청·시청에 대형폐기물 배출을 신고합니다(인터넷·전화).",
+        "수수료를 내고 스티커를 받습니다.",
+        "스티커를 붙여 지정된 날짜에 내놓습니다."
+      ],
+      "cautions": [
+        "품목과 수수료는 지자체마다 다릅니다.",
+        "30cm 이하 소형 가구는 종량제로 배출할 수 있습니다."
+      ]
+    },
+    {
+      "id": "bulky_appliance",
+      "label": "대형 가전",
+      "material": "ELECTRONIC",
+      "factor": "ELECTRONIC",
+      "route": "BULKY",
+      "bin": "대형폐기물",
+      "default_weight_g": 30000,
+      "requires_rinse": false,
+      "steps": [
+        "같은 제품을 새로 사면 무상 수거를 요청할 수 있습니다.",
+        "아니면 대형폐기물로 신고하고 스티커를 붙여 배출합니다."
+      ],
+      "cautions": [
+        "냉장고·에어컨은 가스 회수 때문에 전문 수거가 필요합니다."
+      ]
+    },
+    {
+      "id": "textile",
+      "label": "의류·신발·가방",
+      "material": "TEXTILE",
+      "factor": "TEXTILE",
+      "route": "SPECIAL",
+      "bin": "의류 수거함",
+      "default_weight_g": 400,
+      "requires_rinse": false,
+      "steps": [
+        "입을 수 있는 옷은 세탁해 의류 수거함에 넣습니다.",
+        "신발은 한 켤레씩 묶어 배출합니다."
+      ],
+      "cautions": [
+        "오염되거나 심하게 파손된 옷은 종량제입니다."
+      ]
+    },
+    {
+      "id": "organic",
+      "label": "음식물 쓰레기",
+      "material": "ORGANIC",
+      "factor": "FOOD",
+      "route": "FOOD",
+      "bin": "음식물류 전용 용기",
+      "default_weight_g": 300,
+      "requires_rinse": false,
+      "steps": [
+        "물기를 최대한 빼냅니다.",
+        "뼈·껍질·비닐·이쑤시개 같은 이물질을 분리합니다.",
+        "음식물류 전용 용기나 봉투에 담아 배출합니다."
+      ],
+      "cautions": [
+        "커피 찌꺼기는 소량이면 종량제이며 지자체 기준을 확인하세요."
+      ]
+    },
+    {
+      "id": "oil",
+      "label": "폐식용유",
+      "material": "HAZARD",
+      "factor": "OIL",
+      "route": "SPECIAL",
+      "bin": "폐식용유 수거함",
+      "default_weight_g": 500,
+      "requires_rinse": false,
+      "steps": [
+        "식은 기름을 페트병에 모아 뚜껑을 닫습니다.",
+        "주민센터·아파트 폐식용유 수거함에 넣습니다."
+      ],
+      "cautions": [
+        "하수구에 버리면 관로가 막히고 수질이 오염됩니다."
+      ]
+    },
+    {
+      "id": "capsule",
+      "label": "커피 캡슐",
+      "material": "COMPOSITE",
+      "factor": "ALU",
+      "route": "GENERAL",
+      "bin": "종량제 봉투",
+      "default_weight_g": 12,
+      "requires_rinse": false,
+      "steps": [
+        "캡슐에서 커피 찌꺼기를 빼 음식물류로 배출합니다.",
+        "브랜드 회수 프로그램이 있으면 그곳에 모읍니다.",
+        "없으면 캡슐을 종량제 봉투에 담습니다."
+      ],
+      "cautions": [
+        "알루미늄 캡슐은 일반 캔류로 인정되지 않습니다."
+      ]
+    },
+    {
+      "id": "composite_pack",
+      "label": "복합 포장재",
+      "material": "COMPOSITE",
+      "factor": "PP",
+      "route": "GENERAL",
+      "bin": "종량제 봉투",
+      "default_weight_g": 8,
+      "requires_rinse": false,
+      "steps": [
+        "내용물을 털어냅니다.",
+        "종량제 봉투에 담아 배출합니다."
+      ],
+      "cautions": [
+        "비닐과 알루미늄이 붙어 있어 재활용되지 않습니다."
+      ]
+    },
+    {
+      "id": "wood_scrap",
+      "label": "나무·원목 조각",
+      "material": "WOOD",
+      "factor": "WOOD",
+      "route": "GENERAL",
+      "bin": "종량제 봉투",
+      "default_weight_g": 600,
+      "questions": [
+        "q_size"
+      ],
+      "size_sensitive": true,
+      "bulky_over_cm": 30,
+      "requires_rinse": false,
+      "steps": [
+        "못·나사를 제거합니다.",
+        "30cm가 넘으면 대형폐기물로 신고합니다."
+      ],
+      "cautions": [
+        "페인트나 접착제가 많은 목재는 종량제입니다."
+      ]
+    }
+  ]
+}

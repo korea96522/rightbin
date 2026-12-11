@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RightBin · 이거, 어디에 버려요?</title>
+  <meta name="description" content="헷갈리는 분리배출을 15초 안에 판정합니다. 재질, 오염도, 크기를 반영해 재활용·종량제·전용수거함·대형폐기물을 구분하고, 버리는 순서까지 알려줍니다.">
+  <meta name="theme-color" content="#0f6b4f">
+  <link rel="manifest" href="/static/manifest.webmanifest">
+  <link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/css/app.css">
+</head>
+<body>
+  <a class="skip-link" href="#view">본문으로 건너뛰기</a>
+
+  <header class="topbar">
+    <a class="brand" href="#/" aria-label="RightBin 홈">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 7h16M10 7V5h4v2M6 7l1 13h10l1-13"/>
+          <path d="M10 11v6M14 11v6"/>
+        </svg>
+      </span>
+      <span>RightBin<small>분리배출 판정기</small></span>
+    </a>
+    <nav class="nav" aria-label="주요 화면">
+      <a href="#/" data-nav="home">판정</a>
+      <a href="#/impact" data-nav="impact">임팩트</a>
+      <a href="#/method" data-nav="method">기준·한계</a>
+    </nav>
+    <button class="ghost-btn" id="settings-open" type="button">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/>
+        <circle cx="12" cy="12" r="3.4"/>
+      </svg>
+      우리 동네 규칙
+    </button>
+  </header>
+
+  <main id="view" class="view" tabindex="-1"></main>
+
+  <nav class="mobile-nav" aria-label="모바일 화면 이동">
+    <a href="#/" data-nav="home">판정</a>
+    <a href="#/impact" data-nav="impact">임팩트</a>
+    <a href="#/method" data-nav="method">기준·한계</a>
+  </nav>
+
+  <footer class="site-foot">
+    <span>기준: 서울시 표준 배출 기준(2025.7) · 환경부 재활용품 분리배출 가이드라인 · 탄소 계수는 문헌/추정 구분 표기</span>
+    <span>RightBin · Arbiter Hacks V1 · <a href="#/method">데이터와 한계 보기</a></span>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <div class="drawer" id="settings" hidden role="dialog" aria-modal="true" aria-labelledby="settings-title">
+    <div class="drawer-panel" id="settings-panel"></div>
+  </div>
+
+  <div class="caption" id="caption" role="doc-subtitle"></div>
+
+  <script type="module" src="/static/js/app.js"></script>
+</body>
+</html>
